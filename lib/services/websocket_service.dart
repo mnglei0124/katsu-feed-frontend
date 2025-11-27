@@ -1,13 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 import './auth_service.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:frontend/utils/env_key.dart';
 
 final websocketServiceProvider = Provider((ref) => WebsocketService(ref));
 
 class WebsocketService {
   final Ref _ref;
   IO.Socket? _socket;
-  final String _websocketUrl = 'http://localhost:3000'; // TODO: Replace with actual NestJS WebSocket URL
+  final String _websocketUrl = dotenv.env[EnvKey.backendUrl.value]!;
 
   WebsocketService(this._ref);
 

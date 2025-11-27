@@ -4,13 +4,14 @@ import 'dart:convert';
 import '../models/user.dart' as local_user;
 import 'package:supabase_flutter/supabase_flutter.dart';
 import './auth_service.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:frontend/utils/env_key.dart';
 
 final userServiceProvider = Provider((ref) => UserService(ref));
 
 class UserService {
   final Ref _ref;
-  final String _baseUrl =
-      'http://localhost:3000/users'; // TODO: Replace with actual NestJS backend URL
+  final String _baseUrl = dotenv.env[EnvKey.backendUrl.value]! + '/users';
 
   UserService(this._ref);
 

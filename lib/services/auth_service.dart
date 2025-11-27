@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:frontend/utils/env_key.dart';
 
 final supabaseProvider = Provider((ref) => Supabase.instance.client);
 
@@ -9,7 +11,7 @@ final authServiceProvider = Provider((ref) => AuthService(ref.read(supabaseProvi
 
 class AuthService {
   final SupabaseClient _supabase;
-  final String _backendBaseUrl = 'http://localhost:3000/auth'; // TODO: Replace with actual NestJS backend auth URL
+  final String _backendBaseUrl = dotenv.env[EnvKey.backendUrl.value]! + '/auth';
 
   AuthService(this._supabase);
 

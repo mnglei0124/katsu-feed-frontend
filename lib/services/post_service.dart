@@ -4,12 +4,14 @@ import 'dart:convert';
 import '../models/post.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import './auth_service.dart'; // Import auth_service.dart to access supabaseProvider
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:frontend/utils/env_key.dart';
 
 final postServiceProvider = Provider((ref) => PostService(ref));
 
 class PostService {
   final Ref _ref;
-  final String _baseUrl = 'http://localhost:3000/posts';
+  final String _baseUrl = dotenv.env[EnvKey.backendUrl.value]! + '/posts';
 
   PostService(this._ref);
 
@@ -55,7 +57,7 @@ class PostService {
     final headers = await _getAuthHeaders();
     final response = await http.get(
       Uri.parse(
-        'http://localhost:3000/users/$userId/posts',
+        dotenv.env[EnvKey.backendUrl.value]! + '/users/$userId/posts',
       ), // Assuming this endpoint in NestJS
       headers: headers,
     );

@@ -4,12 +4,14 @@ import 'dart:convert';
 import '../models/comment.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import './auth_service.dart'; // Import auth_service.dart to access supabaseProvider
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:frontend/utils/env_key.dart';
 
 final commentServiceProvider = Provider((ref) => CommentService(ref));
 
 class CommentService {
   final Ref _ref;
-  final String _baseUrl = 'http://localhost:3000'; // TODO: Replace with actual NestJS backend URL
+  final String _baseUrl = dotenv.env[EnvKey.backendUrl.value]!;
 
   CommentService(this._ref);
 
