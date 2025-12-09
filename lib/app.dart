@@ -58,8 +58,8 @@ class _MyAppState extends ConsumerState<MyApp> {
           return StreamBuilder<AuthState>(
             stream: authService.authStateChanges,
             builder: (context, snapshot) {
-              if (snapshot.hasData &&
-                  snapshot.data?.event == AuthChangeEvent.signedIn) {
+              final session = snapshot.data?.session ?? authService.currentSession;
+              if (session != null) {
                 return const HomePage();
               }
               return const LoginPage();

@@ -16,6 +16,8 @@ class AuthService {
   AuthService(this._supabase);
 
   Stream<AuthState> get authStateChanges => _supabase.auth.onAuthStateChange;
+  
+  Session? get currentSession => _supabase.auth.currentSession;
 
   Future<void> signInWithEmail({
     required String email,
@@ -31,9 +33,15 @@ class AuthService {
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
         final accessToken = data['access_token'];
-        if (accessToken != null) {
-          // Establish Supabase session with the JWT obtained from NestJS
-          await _supabase.auth.setSession(accessToken);
+        final refreshToken = data['refresh_token'];
+        
+        if (refreshToken != null) {
+          // Establish Supabase session with refresh token from backend
+          await _supabase.auth.setSession(refreshToken);
+        } else if (accessToken != null) {
+             // Without a refresh token, we can't establish a persistent session via setSession
+             // We might need to handle this differently if needed, but for now we'll rely on refresh token
+             throw Exception('Login succeeded but no refresh token returned');
         }
       } else {
         final errorData = json.decode(response.body);
